@@ -20,7 +20,6 @@ export default {
     { id: 'notes', label: 'Read the cheat sheet below once.', min: 10 },
     { id: 'ex', label: 'Solve the 5 coding exercises yourself.', min: 70, auto: 'exercises' },
     { id: 'quiz', label: 'Take the quiz.', min: 10, auto: 'quiz' },
-    { id: 'git', label: 'Commit today’s code to GitHub.', min: 10 },
   ],
   extra: [{ label: 'Optional extra practice: CS50P Problem Set 8', href: pset(8) }],
   notes: md(`

@@ -30,7 +30,6 @@ export default {
       auto: 'exercises',
     },
     { id: 'quiz', label: 'Take the quiz.', min: 10, auto: 'quiz' },
-    { id: 'git', label: 'Commit today’s code to GitHub.', min: 10 },
   ],
   extra: [
     { label: 'Optional extra practice: CS50P Problem Set 5', href: pset(5) },

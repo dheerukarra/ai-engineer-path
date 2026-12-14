@@ -43,11 +43,6 @@ export default {
       min: 10,
       auto: 'quiz',
     },
-    {
-      id: 'git',
-      label: 'Commit today’s code to GitHub with a message like "day 1: loops and dicts".',
-      min: 10,
-    },
   ],
   extra: [
     {
