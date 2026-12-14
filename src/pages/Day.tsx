@@ -45,7 +45,10 @@ export default function DayPage({ dayId }: { dayId: string }) {
     );
   }
 
-  const passed = day.exercises.filter((e) => progress.code[e.id]?.passed).length;
+  const core = day.exercises.filter((e) => !e.bonus);
+  const bonusAll = day.exercises.filter((e) => e.bonus);
+  const passed = core.filter((e) => progress.code[e.id]?.passed).length;
+  const bonusPassed = bonusAll.filter((e) => progress.code[e.id]?.passed).length;
   const quizResult = progress.quiz[day.id];
 
   return (
@@ -70,7 +73,7 @@ export default function DayPage({ dayId }: { dayId: string }) {
       <TabList value={tab} onChange={(v) => setTab(v as TabId)} hasDivider>
         <Tab value="plan" label="Plan" />
         <Tab value="notes" label="Cheat sheet" />
-        <Tab value="exercises" label={`Exercises ${passed}/${day.exercises.length}`} />
+        <Tab value="exercises" label={`Exercises ${passed}/${core.length}${bonusAll.length ? ` + bonus ${bonusPassed}/${bonusAll.length}` : ''}`} />
         <Tab value="quiz" label={quizResult ? `Quiz ${quizResult.score}/${quizResult.total}` : 'Quiz'} />
       </TabList>
 
@@ -93,7 +96,8 @@ function PlanTab({ day, openTab }: { day: Day; openTab: (t: TabId) => void }) {
       <CheckboxList label="Plan for the day" isLabelHidden hasDividers density="spacious">
         {day.plan.map((step) => {
           const done = stepDone(day, step, progress);
-          const exercisesLeft = `${day.exercises.filter((e) => progress.code[e.id]?.passed).length} of ${day.exercises.length} exercises passed`;
+          const coreEx = day.exercises.filter((e) => !e.bonus);
+          const exercisesLeft = `${coreEx.filter((e) => progress.code[e.id]?.passed).length} of ${coreEx.length} exercises passed`;
           return (
             <CheckboxListItem
               key={step.id}
@@ -158,7 +162,7 @@ function ExercisesTab({ day }: { day: Day }) {
           <Tab
             key={e.id}
             value={e.id}
-            label={`${i + 1}. ${e.title}`}
+            label={`${i + 1}. ${e.bonus ? 'Bonus: ' : ''}${e.title}`}
             endContent={progress.code[e.id]?.passed ? <Icon icon="check" color="success" size="sm" label="Passed" /> : undefined}
           />
         ))}

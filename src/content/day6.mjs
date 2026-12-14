@@ -8,7 +8,7 @@ export default {
   date: 'Sat Dec 19',
   stage: 'python',
   title: 'Mini project: a GitHub info CLI',
-  goal: 'Combine everything from the week into one small tool you push to GitHub. This is your first portfolio piece.',
+  goal: 'Combine everything from the week into one small tool. This is your first finished project.',
   minutes: 180,
   plan: [
     { id: 'spec', label: 'Read the project spec below.', min: 10 },
@@ -34,7 +34,7 @@ export default {
     },
     {
       id: 'p5',
-      label: 'Write a README (what it does, how to run it, how to test it). Push to a new GitHub repo.',
+      label: 'Write a README (what it does, how to run it, how to test it).',
       min: 15,
     },
     { id: 'ex', label: 'Solve the 2 exercises (they use today’s skills together).', min: 30, auto: 'exercises' },
@@ -92,17 +92,6 @@ Hints: «os.makedirs("data", exist_ok=True)» creates the folder. Pass «request
 - Cache results in «data/» and skip the network if the file is fresh.
 - Use «argparse» instead of «sys.argv».
 - Show the rate limit from the response headers.
-
-### Git commands
-
-~~~bash
-git init
-git add .
-git commit -m "github-info CLI with tests"
-git branch -M main
-git remote add origin https://github.com/YOUR_NAME/github-info.git
-git push -u origin main
-~~~
 
 ### Do it without AI first
 

@@ -5,7 +5,13 @@ import d4 from './day4.mjs';
 import d5 from './day5.mjs';
 import d6 from './day6.mjs';
 
-export const days = [d1, d2, d3, d4, d5, d6];
+import { bonus } from './bonus.mjs';
+
+// Bonus exercises are appended after each day's core exercises and flagged.
+export const days = [d1, d2, d3, d4, d5, d6].map((d) => ({
+  ...d,
+  exercises: [...d.exercises, ...(bonus[d.id] || []).map((e) => ({ ...e, bonus: true }))],
+}));
 
 // The whole path to May. Only "built" stages have day pages. The rest are the plan.
 export const stages = [
@@ -75,7 +81,7 @@ export const stages = [
 ];
 
 export const milestones = [
-  { when: 'Dec 19', what: 'Python refresher done and pushed to GitHub' },
+  { when: 'Dec 19', what: 'Python refresher done, mini project working' },
   { when: 'Jan 3', what: 'RAG chatbot working locally' },
   { when: 'Jan 12', what: 'Project 1 deployed, resume ready, first applications sent' },
   { when: 'Feb 28', what: 'Project 2 (LLM eval harness) finished' },

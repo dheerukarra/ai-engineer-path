@@ -69,7 +69,7 @@ export default function Home() {
             <Text>
               {next
                 ? next.goal
-                : 'Push your code to GitHub, then continue to the LLM stage. The next stage is added next.'}
+                : 'Finish the mini project, then continue to the LLM stage. The next stage is added next.'}
             </Text>
           </VStack>
           {next ? (

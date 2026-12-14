@@ -23,7 +23,7 @@ export default {
       label: 'On your PC: make a folder, create a venv, pip install requests, and run the GitHub API script from the cheat sheet. Print the name and public repo count for “octocat”.',
       min: 20,
     },
-    { id: 'ex', label: 'Solve the 5 coding exercises yourself.', min: 45, auto: 'exercises' },
+    { id: 'ex', label: 'Solve the 5 coding exercises yourself. Bonus ones after them are extra reps.', min: 45, auto: 'exercises' },
     { id: 'quiz', label: 'Take the quiz.', min: 10, auto: 'quiz' },
   ],
   extra: [

@@ -18,7 +18,7 @@ export default {
       links: [{ label: 'Lecture 8: Object-Oriented Programming', href: lecture(8) }],
     },
     { id: 'notes', label: 'Read the cheat sheet below once.', min: 10 },
-    { id: 'ex', label: 'Solve the 5 coding exercises yourself.', min: 70, auto: 'exercises' },
+    { id: 'ex', label: 'Solve the 5 coding exercises yourself. Bonus ones after them are extra reps.', min: 70, auto: 'exercises' },
     { id: 'quiz', label: 'Take the quiz.', min: 10, auto: 'quiz' },
   ],
   extra: [{ label: 'Optional extra practice: CS50P Problem Set 8', href: pset(8) }],

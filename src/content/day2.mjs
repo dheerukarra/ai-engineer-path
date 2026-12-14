@@ -24,7 +24,7 @@ export default {
       links: [{ label: 'Lecture 6: File I/O', href: lecture(6) }],
     },
     { id: 'notes', label: 'Read the cheat sheet below once.', min: 10 },
-    { id: 'ex', label: 'Solve the 5 coding exercises yourself.', min: 50, auto: 'exercises' },
+    { id: 'ex', label: 'Solve the 5 coding exercises yourself. Bonus ones after them are extra reps.', min: 50, auto: 'exercises' },
     { id: 'quiz', label: 'Take the quiz.', min: 10, auto: 'quiz' },
   ],
   extra: [

@@ -19,6 +19,7 @@ export type Exercise = {
   starter: string;
   solution: string;
   tests: string;
+  bonus?: boolean;
 };
 export type Day = {
   id: string;
@@ -214,8 +215,8 @@ export function importText(text: string): void {
 /** How done one plan step is, from 0 to 1. */
 export function stepDone(day: Day, step: PlanStep, p: Progress): number {
   if (step.auto === 'exercises') {
-    const total = day.exercises.length;
-    return total ? day.exercises.filter((e) => p.code[e.id]?.passed).length / total : 1;
+    const core = day.exercises.filter((e) => !e.bonus);
+    return core.length ? core.filter((e) => p.code[e.id]?.passed).length / core.length : 1;
   }
   if (step.auto === 'quiz') return p.quiz[day.id] ? 1 : 0;
   return p.checks[`${day.id}:${step.id}`]?.on ? 1 : 0;

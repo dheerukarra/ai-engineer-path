@@ -33,7 +33,7 @@ export default {
     },
     {
       id: 'ex',
-      label: 'Solve the 5 coding exercises yourself. No AI for the first draft.',
+      label: 'Solve the 5 coding exercises yourself. No AI for the first draft. Bonus exercises after them are extra reps if time is left.',
       min: 60,
       auto: 'exercises',
     },
