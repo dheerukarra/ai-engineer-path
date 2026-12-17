@@ -4,11 +4,14 @@ import d3 from './day3.mjs';
 import d4 from './day4.mjs';
 import d5 from './day5.mjs';
 import d6 from './day6.mjs';
+import d7 from './day7.mjs';
+import d8 from './day8.mjs';
+import d9 from './day9.mjs';
 
 import { bonus } from './bonus.mjs';
 
 // Bonus exercises are appended after each day's core exercises and flagged.
-export const days = [d1, d2, d3, d4, d5, d6].map((d) => ({
+export const days = [d1, d2, d3, d4, d5, d6, d7, d8, d9].map((d) => ({
   ...d,
   exercises: [...d.exercises, ...(bonus[d.id] || []).map((e) => ({ ...e, bonus: true }))],
 }));
@@ -26,43 +29,43 @@ export const stages = [
   },
   {
     id: 'llm',
-    title: 'LLM APIs and prompting',
-    dates: 'Dec 20 - Dec 26',
-    status: 'next',
+    title: 'LLM calls, structured output, scoring',
+    dates: 'Dec 20 - Dec 22',
+    status: 'built',
     summary:
-      'Call an LLM API from Python, control output with prompts and structured JSON, count tokens and cost, handle errors and retries, build a small CLI chatbot.',
-    outcome: 'You can build a working LLM script and explain how it behaves.',
+      'Day 7: your first API call, tokens and cost. Day 8: prompts that return JSON you can parse and check. Day 9: run model-written tests and score them.',
+    outcome: 'You have every building block for Project 1.',
   },
   {
-    id: 'rag',
-    title: 'Project 1: RAG chatbot',
-    dates: 'Dec 27 - Jan 3',
+    id: 'project1',
+    title: 'Project 1: do LLM-written tests catch bugs?',
+    dates: 'Dec 23 - Jan 3',
     status: 'next',
     summary:
-      'Embeddings, chunking, vector search, retrieval and citations. Build a chatbot that answers questions about your own PDFs with a FastAPI backend.',
-    outcome: 'Portfolio project 1, running locally with a clear README.',
+      'An eval tool built on your QA edge. A model writes tests from a spec. You run them against a correct function and buggy copies, then measure the catch rate for 3 prompt versions. CLI first, then a small web page. README with a results table.',
+    outcome: 'A public repo and a live demo with real numbers. This is what you show in applications.',
   },
   {
     id: 'ship',
-    title: 'Deploy on AWS, resume, start applying',
+    title: 'Start applying and talking to people',
     dates: 'Jan 4 - Jan 12',
     status: 'next',
     summary:
-      'Deploy project 1 (Lambda or Bedrock), write the resume and LinkedIn around your testing + AI edge, and start applying every day.',
-    outcome: 'A live demo link, a resume that matches, and your first applications sent.',
+      'Resume, LinkedIn and a target list are ready before Jan 4. Then apply daily, message people, and ask for feedback on Project 1.',
+    outcome: 'About 15 applications sent and about 10 conversations started.',
   },
   {
-    id: 'evals',
-    title: 'Project 2: LLM evaluation harness',
+    id: 'rag',
+    title: 'Project 2: RAG chatbot',
     dates: 'Jan 12 - Feb 28',
     status: 'later',
     summary:
-      'Build a test and eval suite for LLM outputs: datasets, scoring, regression runs, a report. Add Docker and SQL on the way. This is your QA advantage.',
-    outcome: 'Portfolio project 2 that no other junior candidate has.',
+      'Embeddings, chunking, vector search and citations over your own PDFs, with a FastAPI backend. Reuse your eval harness to score answers.',
+    outcome: 'Portfolio project 2 that also shows how you measure quality.',
   },
   {
     id: 'agents',
-    title: 'Project 3: agent with tools + AWS Bedrock plan',
+    title: 'Project 3: agent with tools',
     dates: 'Mar 1 - Mar 31',
     status: 'later',
     summary:
@@ -82,9 +85,10 @@ export const stages = [
 
 export const milestones = [
   { when: 'Dec 19', what: 'Python refresher done, mini project working' },
-  { when: 'Jan 3', what: 'RAG chatbot working locally' },
-  { when: 'Jan 12', what: 'Project 1 deployed, resume ready, first applications sent' },
-  { when: 'Feb 28', what: 'Project 2 (LLM eval harness) finished' },
+  { when: 'Dec 22', what: 'First LLM call and a scoring run working' },
+  { when: 'Jan 3', what: 'Project 1 live with real results in the README' },
+  { when: 'Jan 12', what: 'About 15 applications sent, about 10 conversations started' },
+  { when: 'Feb 28', what: 'Project 2 (RAG chatbot) finished' },
   { when: 'Mar 31', what: 'Project 3 (agent) finished' },
   { when: 'May', what: 'Interviews, offers, and graduation' },
 ];
@@ -93,12 +97,40 @@ export const rhythm = [
   'Dec 14 to Jan 12: about 2.5 hours every day.',
   'From Jan 12 to May: about 2.5 hours on 4 days a week.',
   'Of those 4 days, 3 are for building and learning and 1 is for applications, networking and interview practice.',
-  'From Jan 4, spend at least 1 hour a day on applications. Quality over volume: tailor your resume for each role type.',
+  'From Jan 4, spend at least 1 hour a day on applications and messages. Quality over volume: tailor your resume for each role type.',
 ];
 
 export const jobTrack = {
   note: 'This is general guidance, not legal advice. Confirm every work-authorization question with your school’s international student office (your DSO) and, for sponsorship, an immigration attorney.',
   sections: [
+    {
+      title: 'Do this first: email your DSO about CPT',
+      body: [
+        'Internships during your degree usually need Curricular Practical Training (CPT). Email your school’s international student office (DSO) this week and ask: when can I be CPT eligible, and how does the process work?',
+        'Knowing this early decides whether you can take an internship in spring or summer. It takes 10 minutes.',
+      ],
+      links: [],
+    },
+    {
+      title: 'The honest market picture (and why this plan ships early)',
+      body: [
+        'Entry-level hiring is tight. LinkedIn data shows entry-level US hiring fell about 6% from Dec 2025 to Feb 2026.',
+        'Skills in demand are moving your way. NACE reports demand for AI skills in entry-level jobs nearly tripled since fall 2025, and CompTIA finds 41% of tech listings ask for some AI skills.',
+        'H-1B selection is now wage-weighted from the FY2027 registrations, which may hurt entry-level roles. Extra fees and wage rises were only proposed when this was written. Check the current rules.',
+        'Cap-exempt employers (universities, nonprofits, government research organizations) are not in the H-1B lottery. Add them to your target list.',
+        'Internships are the usual first rung. A real project with numbers is what gets you the interview.',
+        'No plan can promise a job. This one gives you proof of work, early applications and real conversations, which is the best use of your time.',
+      ],
+      links: [],
+    },
+    {
+      title: 'The role to aim for: AI evals and quality',
+      body: [
+        'Your testing years are rare in AI teams. Many teams need people who can build test sets, score model outputs and catch regressions.',
+        'Search titles such as AI quality engineer, LLM evaluation engineer, SDET (AI), applied AI engineer and ML test engineer, as well as AI engineer intern.',
+      ],
+      links: [],
+    },
     {
       title: 'Your work authorization path (F-1 student)',
       body: [

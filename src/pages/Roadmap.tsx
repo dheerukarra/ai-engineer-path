@@ -22,7 +22,7 @@ export default function Roadmap() {
       <VStack gap={2}>
         <Heading level={1}>Roadmap to May</Heading>
         <Text color="secondary">
-          Stage 1 is ready. The next stages are added one at a time, so each one is tested before you reach it.
+          Stages 1 and 2 are ready. Later stages are added one at a time, so each one is tested before you reach it.
         </Text>
       </VStack>
 

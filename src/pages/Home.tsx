@@ -63,7 +63,7 @@ export default function Home() {
         <VStack gap={4}>
           <VStack gap={1}>
             <Text type="supporting" color="secondary">
-              {next ? 'Up next' : 'Stage 1 complete'}
+              {next ? 'Up next' : 'Stages 1 and 2 complete'}
             </Text>
             <Heading level={2}>{next ? `Day ${next.n}: ${next.title}` : 'Python refresher done'}</Heading>
             <Text>
@@ -86,7 +86,7 @@ export default function Home() {
       </Section>
 
       <HStack gap={8}>
-        <Stat label="Stage 1 progress" value={`${Math.round(overallProgress(progress) * 100)}%`} />
+        <Stat label="Progress so far" value={`${Math.round(overallProgress(progress) * 100)}%`} />
         <Stat label="Days complete" value={`${doneCount} of ${days.length}`} />
         <Stat label="Day streak" value={String(streak(progress))} />
       </HStack>
