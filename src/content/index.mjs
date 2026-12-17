@@ -9,12 +9,23 @@ import d8 from './day8.mjs';
 import d9 from './day9.mjs';
 
 import { bonus } from './bonus.mjs';
+import { videos } from './videos.mjs';
 
 // Bonus exercises are appended after each day's core exercises and flagged.
-export const days = [d1, d2, d3, d4, d5, d6, d7, d8, d9].map((d) => ({
-  ...d,
-  exercises: [...d.exercises, ...(bonus[d.id] || []).map((e) => ({ ...e, bonus: true }))],
-}));
+export const days = [d1, d2, d3, d4, d5, d6, d7, d8, d9].map((d) => {
+  const vids = videos[d.id] || [];
+  const core = vids.filter((v) => v.core);
+  // A "Watch" step goes first when the day has core videos.
+  const watch = core.length
+    ? [{ id: 'watch', label: 'Watch the short videos for today. Skip any topic you already know.', min: 25, auto: 'videos' }]
+    : [];
+  return {
+    ...d,
+    plan: [...watch, ...d.plan],
+    videos: vids,
+    exercises: [...d.exercises, ...(bonus[d.id] || []).map((e) => ({ ...e, bonus: true }))],
+  };
+});
 
 // The whole path to May. Only "built" stages have day pages. The rest are the plan.
 export const stages = [

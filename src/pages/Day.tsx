@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Banner } from '@astryxdesign/core/Banner';
 import { Button } from '@astryxdesign/core/Button';
+import { Card } from '@astryxdesign/core/Card';
+import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
 import { CheckboxList, CheckboxListItem } from '@astryxdesign/core/CheckboxList';
 import { CodeBlock } from '@astryxdesign/core/CodeBlock';
 import { Heading } from '@astryxdesign/core/Heading';
@@ -25,10 +27,11 @@ import {
   useProgress,
   type Day,
   type Exercise,
+  type Video,
 } from '../lib/progress';
 import { runExercise, warmUp, type RunResult } from '../lib/python';
 
-type TabId = 'plan' | 'notes' | 'exercises' | 'quiz';
+type TabId = 'plan' | 'watch' | 'notes' | 'exercises' | 'quiz';
 
 const plain = (s: string) => s.replace(/`/g, '');
 
@@ -50,6 +53,8 @@ export default function DayPage({ dayId }: { dayId: string }) {
   const passed = core.filter((e) => progress.code[e.id]?.passed).length;
   const bonusPassed = bonusAll.filter((e) => progress.code[e.id]?.passed).length;
   const quizResult = progress.quiz[day.id];
+  const coreVideos = day.videos.filter((v) => v.core);
+  const watched = coreVideos.filter((v) => progress.checks[`${day.id}:v:${v.id}`]?.on).length;
 
   return (
     <VStack gap={5}>
@@ -72,12 +77,14 @@ export default function DayPage({ dayId }: { dayId: string }) {
 
       <TabList value={tab} onChange={(v) => setTab(v as TabId)} hasDivider>
         <Tab value="plan" label="Plan" />
+        {day.videos.length ? <Tab value="watch" label={`Watch ${watched}/${coreVideos.length}`} /> : null}
         <Tab value="notes" label="Cheat sheet" />
         <Tab value="exercises" label={`Exercises ${passed}/${core.length}${bonusAll.length ? ` + bonus ${bonusPassed}/${bonusAll.length}` : ''}`} />
         <Tab value="quiz" label={quizResult ? `Quiz ${quizResult.score}/${quizResult.total}` : 'Quiz'} />
       </TabList>
 
       {tab === 'plan' ? <PlanTab day={day} openTab={setTab} /> : null}
+      {tab === 'watch' ? <WatchTab day={day} /> : null}
       {tab === 'notes' ? (
         <Markdown headingLevelStart={2} contentWidth={780}>
           {day.notes}
@@ -105,12 +112,18 @@ function PlanTab({ day, openTab }: { day: Day; openTab: (t: TabId) => void }) {
               isChecked={done === 1}
               onCheck={
                 step.auto
-                  ? () => openTab(step.auto === 'quiz' ? 'quiz' : 'exercises')
+                  ? () => openTab(step.auto === 'quiz' ? 'quiz' : step.auto === 'videos' ? 'watch' : 'exercises')
                   : (on) => setCheck(`${day.id}:${step.id}`, on)
               }
               description={
                 <VStack gap={1}>
                   {step.auto === 'exercises' ? <Text type="supporting">{exercisesLeft}. Tick opens the exercises.</Text> : null}
+                  {step.auto === 'videos' ? (
+                    <Text type="supporting">
+                      {day.videos.filter((v) => v.core && progress.checks[`${day.id}:v:${v.id}`]?.on).length} of{' '}
+                      {day.videos.filter((v) => v.core).length} videos watched. Tick opens them.
+                    </Text>
+                  ) : null}
                   {step.auto === 'quiz' ? (
                     <Text type="supporting">{progress.quiz[day.id] ? 'Quiz taken' : 'Not taken yet. Tick opens the quiz.'}</Text>
                   ) : null}
@@ -141,6 +154,86 @@ function PlanTab({ day, openTab }: { day: Day; openTab: (t: TabId) => void }) {
         </VStack>
       ) : null}
     </VStack>
+  );
+}
+
+const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+function embedUrl(v: Video) {
+  const q = new URLSearchParams({ rel: '0', modestbranding: '1' });
+  if (v.start) q.set('start', String(v.start));
+  if (v.end) q.set('end', String(v.end));
+  return `https://www.youtube-nocookie.com/embed/${v.id}?${q.toString()}`;
+}
+
+function watchUrl(v: Video) {
+  return `https://www.youtube.com/watch?v=${v.id}${v.start ? `&t=${v.start}s` : ''}`;
+}
+
+function WatchTab({ day }: { day: Day }) {
+  const progress = useProgress();
+  const core = day.videos.filter((v) => v.core);
+  const optional = day.videos.filter((v) => !v.core);
+  return (
+    <VStack gap={5}>
+      <Text color="secondary">
+        Short videos, one topic each. Watch the main ones, then use the cheat sheet and exercises. Tick each one when done.
+      </Text>
+      {core.length ? (
+        <VStack gap={4}>
+          <Heading level={2}>Watch these ({core.length})</Heading>
+          {core.map((v, i) => (
+            <VideoCard key={v.id} day={day} video={v} index={i + 1} done={!!progress.checks[`${day.id}:v:${v.id}`]?.on} />
+          ))}
+        </VStack>
+      ) : null}
+      {optional.length ? (
+        <VStack gap={4}>
+          <Heading level={2}>If you feel rusty ({optional.length})</Heading>
+          {optional.map((v) => (
+            <VideoCard key={v.id} day={day} video={v} done={!!progress.checks[`${day.id}:v:${v.id}`]?.on} />
+          ))}
+        </VStack>
+      ) : null}
+    </VStack>
+  );
+}
+
+function VideoCard({ day, video, index, done }: { day: Day; video: Video; index?: number; done: boolean }) {
+  return (
+    <Card padding={4}>
+      <VStack gap={3}>
+        <VStack gap={1}>
+          <HStack gap={3}>
+            {index ? <Text type="supporting" color="secondary">Video {index}</Text> : null}
+            <Text type="supporting" color="secondary">{video.by}</Text>
+            {video.len ? <Text type="supporting" color="secondary">{video.len}</Text> : null}
+            {video.start ? (
+              <Text type="supporting" color="secondary">
+                Plays {clock(video.start)} to {video.end ? clock(video.end) : 'end'}
+              </Text>
+            ) : null}
+          </HStack>
+          <Text weight="semibold">{video.title}</Text>
+          <Text color="secondary">{video.why}</Text>
+        </VStack>
+        <iframe
+          title={video.title}
+          src={embedUrl(video)}
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          style={{ width: '100%', aspectRatio: '16 / 9', border: 0, borderRadius: 'var(--radius-md)' }}
+        />
+        <HStack gap={4}>
+          <CheckboxInput label="Watched" value={done} onChange={(on) => setCheck(`${day.id}:v:${video.id}`, on)} />
+          <Link href={watchUrl(video)} isExternalLink>
+            Open on YouTube
+          </Link>
+        </HStack>
+      </VStack>
+    </Card>
   );
 }
 

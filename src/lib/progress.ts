@@ -8,7 +8,7 @@ export type PlanStep = {
   label: string;
   min: number;
   links?: Link[];
-  auto?: 'exercises' | 'quiz';
+  auto?: 'exercises' | 'quiz' | 'videos';
 };
 export type QuizQ = { q: string; options: string[]; answer: number; why: string };
 export type Exercise = {
@@ -21,6 +21,16 @@ export type Exercise = {
   tests: string;
   bonus?: boolean;
 };
+export type Video = {
+  id: string;
+  title: string;
+  by: string;
+  why: string;
+  core: boolean;
+  start?: number;
+  end?: number;
+  len?: string;
+};
 export type Day = {
   id: string;
   n: number;
@@ -31,6 +41,7 @@ export type Day = {
   minutes: number;
   plan: PlanStep[];
   extra?: Link[];
+  videos: Video[];
   notes: string;
   quiz: QuizQ[];
   exercises: Exercise[];
@@ -219,6 +230,10 @@ export function stepDone(day: Day, step: PlanStep, p: Progress): number {
     return core.length ? core.filter((e) => p.code[e.id]?.passed).length / core.length : 1;
   }
   if (step.auto === 'quiz') return p.quiz[day.id] ? 1 : 0;
+  if (step.auto === 'videos') {
+    const core = day.videos.filter((v) => v.core);
+    return core.length ? core.filter((v) => p.checks[`${day.id}:v:${v.id}`]?.on).length / core.length : 1;
+  }
   return p.checks[`${day.id}:${step.id}`]?.on ? 1 : 0;
 }
 

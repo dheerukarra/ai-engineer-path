@@ -55,6 +55,11 @@ for (const day of days) {
     if (stepIds.has(step.id)) fail(`duplicate plan step id ${step.id}`);
     stepIds.add(step.id);
     if (step.auto === 'exercises' && day.exercises.length === 0) fail('plan expects exercises but there are none');
+    for (const v of day.videos) {
+      if (!/^[A-Za-z0-9_-]{11}$/.test(v.id)) fail(`bad video id ${v.id}`);
+      if (v.end && v.start && v.end <= v.start) fail(`video ${v.id} end before start`);
+    }
+    if (step.auto === 'videos' && !day.videos.some((v) => v.core)) fail('plan expects videos but none are core');
     if (step.auto === 'quiz' && day.quiz.length === 0) fail('plan expects a quiz but there is none');
   }
   if (!day.plan.some((s) => s.auto === 'exercises')) fail('plan has no exercises step');
